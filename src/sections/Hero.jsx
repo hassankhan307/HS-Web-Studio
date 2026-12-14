@@ -69,7 +69,7 @@ export default function Hero({ onOpenQuoteModal }) {
                   flexShrink: 0
                 }}
               />
-              <span>Web Development Studio · Karachi, Pakistan</span>
+              <span>Web Design &amp; Development Studio · Karachi, Pakistan</span>
             </div>
 
             {/* Main Headline */}
@@ -97,7 +97,7 @@ export default function Hero({ onOpenQuoteModal }) {
                 maxWidth: '560px'
               }}
             >
-              We engineer bespoke websites, powerful e-commerce storefronts, and custom web applications that empower ambitious businesses to establish market authority and turn visitors into paying customers.
+              Founded by Muhammad Hassan Khan, we engineer bespoke web design, powerful Shopify e-commerce storefronts, custom web applications, and retail POS systems that turn visitors into paying customers.
             </p>
 
             {/* Action CTAs - Responsive button stack */}

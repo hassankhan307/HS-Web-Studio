@@ -38,8 +38,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="HS Web Studio | Digital Agency & Web Development Karachi"
-        description="We build modern, high-converting websites, Shopify stores, custom web applications, and POS systems for businesses in Karachi and globally."
+        title="HS Web Studio by Hassan Khan | Web Design, Development & POS Systems"
+        description="HS Web Studio by Muhammad Hassan Khan builds modern web design, high-converting Shopify stores, custom web applications, and retail POS systems for businesses in Karachi and globally."
       />
 
       {/* Hero Section */}

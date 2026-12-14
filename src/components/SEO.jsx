@@ -1,9 +1,13 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+const DEFAULT_KEYWORDS =
+  "Hassan Khan, Muhammad Hassan Khan, HS Web Studio, web design, web design Karachi, web development, web developer Pakistan, POS system, retail POS software, point of sale system, Shopify developer, e-commerce website design, custom web applications";
+
 export default function SEO({
-  title = "HS Web Studio | Digital Agency & Web Development Karachi",
-  description = "HS Web Studio builds modern, high-performance websites, Shopify stores, custom web applications, and POS systems for businesses in Karachi and globally.",
+  title = "HS Web Studio by Hassan Khan | Web Design, Development & POS Systems",
+  description = "HS Web Studio by Muhammad Hassan Khan builds modern web design, high-performance websites, Shopify stores, custom web applications, and retail POS systems in Karachi and globally.",
+  keywords = DEFAULT_KEYWORDS,
   canonical,
   schemaType = "ProfessionalService"
 }) {
@@ -23,6 +27,15 @@ export default function SEO({
     }
     metaDesc.content = description;
 
+    // Update Meta Keywords
+    let metaKeywords = document.querySelector('meta[name="keywords"]');
+    if (!metaKeywords) {
+      metaKeywords = document.createElement('meta');
+      metaKeywords.name = 'keywords';
+      document.head.appendChild(metaKeywords);
+    }
+    metaKeywords.content = keywords;
+
     // Update Canonical URL
     let linkCanonical = document.querySelector('link[rel="canonical"]');
     if (!linkCanonical) {
@@ -32,13 +45,17 @@ export default function SEO({
     }
     linkCanonical.href = canonical || currentUrl;
 
-    // Update OG Title & Description
+    // Update OG & Twitter Tags
     let ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.content = title;
     let ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.content = description;
     let ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.content = currentUrl;
+    let twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.content = title;
+    let twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.content = description;
 
     // JSON-LD Schema
     let schemaScript = document.getElementById('schema-json-ld');
@@ -53,9 +70,33 @@ export default function SEO({
       "@context": "https://schema.org",
       "@type": schemaType,
       "name": "HS Web Studio",
+      "alternateName": "HS Web Studio by Hassan Khan",
       "url": "https://hswebstudio.site/",
       "logo": "https://hswebstudio.site/assets/images/logo.png",
-      "description": "Professional web development, Shopify stores, custom web applications, and POS software in Karachi, Pakistan.",
+      "description": description,
+      "founder": {
+        "@type": "Person",
+        "name": "Muhammad Hassan Khan",
+        "alternateName": ["Hassan Khan", "Hassan Khan Web Developer"],
+        "jobTitle": "Founder & Lead Web Developer",
+        "url": "https://hswebstudio.site/about"
+      },
+      "knowsAbout": [
+        "Web Design",
+        "Web Development",
+        "Point of Sale (POS) Systems",
+        "Retail POS Software",
+        "E-Commerce Development",
+        "Shopify Development",
+        "Custom Web Applications"
+      ],
+      "serviceType": [
+        "Web Design",
+        "Web Development",
+        "Shopify E-Commerce",
+        "Retail POS Systems",
+        "Custom Web Applications"
+      ],
       "telephone": "+92 331 2901930",
       "email": "hswebstudio3@gmail.com",
       "address": {
@@ -76,7 +117,7 @@ export default function SEO({
     };
 
     schemaScript.text = JSON.stringify(structuredData);
-  }, [title, description, canonical, currentUrl, schemaType]);
+  }, [title, description, keywords, canonical, currentUrl, schemaType]);
 
   return null;
 }

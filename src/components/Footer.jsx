@@ -248,7 +248,7 @@ export default function Footer() {
           }}
         >
           <div>
-            &copy; {currentYear} HS Web Studio. All rights reserved. Built with React & Vite in Karachi, Pakistan.
+            &copy; {currentYear} HS Web Studio. All rights reserved. Karachi, Pakistan.
           </div>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
             <Link to="/reviews" style={{ color: 'var(--accent-cyan)' }}>
@@ -258,19 +258,6 @@ export default function Footer() {
             <span>Privacy Policy</span>
             <span>·</span>
             <span>Terms & Conditions</span>
-            <span>·</span>
-            <a
-              href="https://hswebstudio.site/sitemap.xml"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'var(--text-dim)' }}
-            >
-              XML Sitemap
-            </a>
-            <span>·</span>
-            <Link to="/admin" style={{ color: 'var(--text-dim)' }}>
-              Staff Portal
-            </Link>
           </div>
         </div>
       </div>
